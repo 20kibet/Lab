@@ -1,0 +1,59 @@
+{% extends 'lab/base.html' %}
+
+{% block title %}Sample #{{ sample.id }} - {{ sample.patient.name }}{% endblock %}
+
+{% block content %}
+<div class="sample-detail">
+    <div class="detail-header">
+        <h2>Sample #{{ sample.id }} — {{ sample.patient.name }}</h2>
+        <span class="badge badge-{{ sample.status }}">{{ sample.get_status_display }}</span>
+    </div>
+
+    <div class="detail-info">
+        <div class="info-row">
+            <strong>Patient ID:</strong> {{ sample.patient.patient_id }}
+        </div>
+        <div class="info-row">
+            <strong>Sample Type:</strong> {{ sample.sample_type }}
+        </div>
+        <div class="info-row">
+            <strong>Collection Date:</strong> {{ sample.collection_date }}
+        </div>
+        <div class="info-row">
+            <strong>Status:</strong> {{ sample.get_status_display }}
+        </div>
+    </div>
+
+    <h3>Results</h3>
+    {% if results %}
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th>Test</th>
+                <th>Value</th>
+                <th>Unit</th>
+                <th>Reference Range</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.test.name }}</td>
+                <td>{{ result.value }}</td>
+                <td>{{ result.unit }}</td>
+                <td>{{ result.reference_range }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No results recorded yet.</p>
+    {% endif %}
+
+    <div class="actions">
+    <a href="{% url 'sample_list' %}" class="btn btn-secondary">Back</a>
+    <a href="{% url 'result_create' sample.id %}" class="btn btn-primary">+ Add Result</a>
+    <a href="{% url 'sample_report' sample.id %}" class="btn btn-primary">View Report</a>
+</div>
+</div>
+{% endblock %}

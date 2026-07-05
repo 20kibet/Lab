@@ -1,0 +1,38 @@
+{% extends 'lab/base.html' %}
+
+{% block title %}Tests - Lab Management{% endblock %}
+
+{% block content %}
+<div class="test-list">
+    <div class="header">
+        <h2>Laboratory Tests</h2>
+        <a href="{% url 'test_create' %}" class="btn btn-primary">+ Add Test</a>
+    </div>
+
+    {% if tests %}
+    <table class="samples-table">
+        <thead>
+            <tr>
+                <th>Test Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for test in tests %}
+            <tr>
+                <td><strong>{{ test.name }}</strong></td>
+                <td>{{ test.description|truncatewords:10 }}</td>
+                <td>
+                    <a href="{% url 'test_edit' test.id %}" class="btn btn-small">Edit</a>
+                    <a href="{% url 'test_delete' test.id %}" class="btn btn-small" style="background: #ef4444;">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No tests found. <a href="{% url 'test_create' %}">Create one now</a></p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'lab/base.html' %}
+
+{% block title %}Add Result - {{ sample.id }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Add Test Result</h2>
+    <p style="color: #666; margin-bottom: 1.5rem;">
+        <strong>Sample:</strong> #{{ sample.id }} - {{ sample.patient.name }} ({{ sample.sample_type }})
+    </p>
+    
+    <form method="post" class="form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            {{ form.test.label_tag }}
+            {{ form.test }}
+            {% if form.test.errors %}<span class="error">{{ form.test.errors }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.value.label_tag }}
+            {{ form.value }}
+            {% if form.value.errors %}<span class="error">{{ form.value.errors }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.unit.label_tag }}
+            {{ form.unit }}
+            {% if form.unit.errors %}<span class="error">{{ form.unit.errors }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.reference_range.label_tag }}
+            {{ form.reference_range }}
+            {% if form.reference_range.errors %}<span class="error">{{ form.reference_range.errors }}</span>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Result</button>
+        <a href="{% url 'sample_detail' sample.id %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'lab/base.html' %}
+
+{% block title %}Dashboard - Lab Management{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Dashboard</h2>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_samples }}</div>
+            <div class="stat-label">Total Samples</div>
+        </div>
+        <div class="stat-card pending">
+            <div class="stat-number">{{ pending }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card testing">
+            <div class="stat-number">{{ testing }}</div>
+            <div class="stat-label">Testing</div>
+        </div>
+        <div class="stat-card complete">
+            <div class="stat-number">{{ complete }}</div>
+            <div class="stat-label">Complete</div>
+        </div>
+    </div>
+
+    <h3>Recent Samples</h3>
+    <table class="samples-table">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Sample Type</th>
+                <th>Status</th>
+                <th>Collection Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sample in samples %}
+            <tr>
+                <td>{{ sample.patient.name }}</td>
+                <td>{{ sample.sample_type }}</td>
+                <td><span class="badge badge-{{ sample.status }}">{{ sample.get_status_display }}</span></td>
+                <td>{{ sample.collection_date }}</td>
+                <td><a href="{% url 'sample_detail' sample.id %}">View</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No samples yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'lab/base.html' %}
+
+{% block title %}Samples - Lab Management{% endblock %}
+
+{% block content %}
+<div class="sample-list">
+    <div class="header">
+        <h2>Laboratory Samples</h2>
+        <a href="{% url 'sample_create' %}" class="btn btn-primary">+ New Sample</a>
+    </div>
+
+    <table class="samples-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Sample Type</th>
+                <th>Status</th>
+                <th>Collection Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sample in samples %}
+            <tr>
+                <td>#{{ sample.id }}</td>
+                <td>{{ sample.patient.name }}</td>
+                <td>{{ sample.sample_type }}</td>
+                <td><span class="badge badge-{{ sample.status }}">{{ sample.get_status_display }}</span></td>
+                <td>{{ sample.collection_date }}</td>
+                <td>
+                    <a href="{% url 'sample_detail' sample.id %}" class="btn btn-small">View</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No samples found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

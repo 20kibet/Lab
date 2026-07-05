@@ -1,0 +1,139 @@
+{% extends 'lab/base.html' %}
+
+{% block title %}Admin Dashboard - Lab Management{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h2>📊 Admin Dashboard</h2>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_patients }}</div>
+            <div class="stat-label">Total Patients</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ total_tests }}</div>
+            <div class="stat-label">Test Types</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ total_samples }}</div>
+            <div class="stat-label">Total Samples</div>
+        </div>
+    </div>
+
+    <div class="admin-grid">
+        <!-- Patients Section -->
+        <div class="admin-section">
+            <h3>👥 Patients</h3>
+            <p>Manage patient records</p>
+            <ul>
+                <li><a href="{% url 'patient_list' %}" class="link">View All Patients</a></li>
+                <li><a href="{% url 'patient_create' %}" class="link">+ Add Patient</a></li>
+            </ul>
+            <p class="count">{{ total_patients }} patients registered</p>
+        </div>
+
+        <!-- Tests Section -->
+        <div class="admin-section">
+            <h3>🧪 Tests</h3>
+            <p>Manage test types</p>
+            <ul>
+                <li><a href="{% url 'test_list' %}" class="link">View All Tests</a></li>
+                <li><a href="{% url 'test_create' %}" class="link">+ Add Test</a></li>
+            </ul>
+            <p class="count">{{ total_tests }} test types available</p>
+        </div>
+
+        <!-- Samples Section -->
+        <div class="admin-section">
+            <h3>💉 Samples</h3>
+            <p>Manage lab samples</p>
+            <ul>
+                <li><a href="{% url 'sample_list' %}" class="link">View All Samples</a></li>
+                <li><a href="{% url 'sample_create' %}" class="link">+ Add Sample</a></li>
+            </ul>
+            <p class="count">{{ total_samples }} samples in system</p>
+        </div>
+    </div>
+
+    <h3 style="margin-top: 3rem;">Recent Patients</h3>
+    {% if recent_patients %}
+    <table class="samples-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Patient ID</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in recent_patients %}
+            <tr>
+                <td>{{ patient.name }}</td>
+                <td>{{ patient.patient_id }}</td>
+                <td>{{ patient.email }}</td>
+                <td>
+                    <a href="{% url 'patient_edit' patient.id %}" class="btn btn-small">Edit</a>
+                    <a href="{% url 'patient_delete' patient.id %}" class="btn btn-small" style="background: #ef4444;">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+<style>
+    .admin-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+
+    .admin-section {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        border-left: 4px solid #0d47a1;
+    }
+
+    .admin-section h3 {
+        color: #0d47a1;
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-section p {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .admin-section ul {
+        list-style: none;
+        margin-bottom: 1rem;
+    }
+
+    .admin-section li {
+        margin: 0.5rem 0;
+    }
+
+    .link {
+        color: #0d47a1;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .link:hover {
+        text-decoration: underline;
+    }
+
+    .count {
+        color: #0d47a1;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+</style>
+{% endblock %}

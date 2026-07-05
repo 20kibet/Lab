@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lab Management System{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'lab/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔬 Lab Management</h1>
+            </div>
+            <ul class="nav-menu">
+    {% if user.is_authenticated %}
+        {% if user.groups.all|length > 0 %}
+            <!-- Lab Staff -->
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'admin_dashboard' %}">⚙️ Admin</a></li>
+            <li><a href="{% url 'sample_list' %}">Samples</a></li>
+            <li><a href="{% url 'sample_create' %}">+ Sample</a></li>
+        {% else %}
+            <!-- Patient -->
+            <li><a href="{% url 'patient_dashboard' %}">My Results</a></li>
+        {% endif %}
+        <li><a href="{% url 'logout' %}">Logout ({{ user.username }})</a></li>
+    {% else %}
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'register' %}">Register</a></li>
+    {% endif %}
+</ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Laboratory Management System</p>
+    </footer>
+</body>
+</html>
